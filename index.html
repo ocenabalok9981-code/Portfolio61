@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GeoPolitics of Africa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Hind Siliguri',sans-serif;
+background:#f7f1e8;
+color:#222;
+overflow-x:hidden;
+}
+
+/* ===== JAPANESE BACKGROUND ===== */
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:
+linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.92)),
+url('https://images.unsplash.com/photo-1528360983277-13d401cdc186?q=80&w=1600&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+z-index:-5;
+filter:blur(2px);
+}
+
+/* ===== FLOATING PETALS ===== */
+
+.sakura{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+z-index:-1;
+}
+
+.petal{
+position:absolute;
+width:18px;
+height:18px;
+background:#ffb7c5;
+border-radius:20px 0 20px 0;
+opacity:.7;
+animation:fall linear infinite;
+}
+
+.petal:nth-child(1){
+left:10%;
+animation-duration:10s;
+}
+
+.petal:nth-child(2){
+left:30%;
+animation-duration:13s;
+}
+
+.petal:nth-child(3){
+left:50%;
+animation-duration:9s;
+}
+
+.petal:nth-child(4){
+left:70%;
+animation-duration:12s;
+}
+
+.petal:nth-child(5){
+left:90%;
+animation-duration:15s;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px) rotate(0deg);
+}
+100%{
+transform:translateY(120vh) rotate(360deg);
+}
+}
+
+/* ===== NAVBAR ===== */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:18px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,.75);
+backdrop-filter:blur(12px);
+border-bottom:1px solid rgba(0,0,0,.08);
+z-index:999;
+}
+
+.logo{
+font-family:'Noto Serif JP',serif;
+font-size:28px;
+font-weight:700;
+color:#b22222;
+}
+
+nav ul{
+display:flex;
+gap:24px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:#333;
+font-size:17px;
+transition:.4s;
+}
+
+nav a:hover{
+color:#b22222;
+}
+
+/* ===== HERO ===== */
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:130px 8% 80px;
+}
+
+.hero-wrap{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:70px;
+align-items:center;
+}
+
+.hero-text h1{
+font-size:78px;
+line-height:1.1;
+margin-bottom:25px;
+font-family:'Noto Serif JP',serif;
+color:#b22222;
+}
+
+.hero-text p{
+font-size:22px;
+line-height:2;
+margin-bottom:35px;
+color:#333;
+}
+
+.hero-btn{
+display:inline-block;
+padding:16px 38px;
+background:#b22222;
+color:white;
+text-decoration:none;
+border-radius:50px;
+font-size:18px;
+font-weight:700;
+transition:.5s;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+.hero-btn:hover{
+transform:translateY(-5px);
+background:#8b0000;
+}
+
+.hero-image{
+position:relative;
+}
+
+.hero-image img{
+width:100%;
+border-radius:30px;
+box-shadow:0 20px 50px rgba(0,0,0,.2);
+border:8px solid white;
+}
+
+/* ===== JAPANESE STAMP ===== */
+
+.stamp{
+position:absolute;
+bottom:-25px;
+right:-25px;
+background:#b22222;
+color:white;
+padding:25px;
+border-radius:50%;
+font-size:22px;
+font-family:'Noto Serif JP',serif;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+/* ===== SECTION ===== */
+
+section{
+padding:100px 8%;
+}
+
+.section-title{
+font-size:54px;
+text-align:center;
+margin-bottom:70px;
+font-family:'Noto Serif JP',serif;
+color:#b22222;
+position:relative;
+}
+
+.section-title::after{
+content:"";
+width:120px;
+height:4px;
+background:#b22222;
+display:block;
+margin:20px auto;
+border-radius:20px;
+}
+
+/* ===== JAPANESE CARDS ===== */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:35px;
+}
+
+.card{
+background:rgba(255,255,255,.7);
+backdrop-filter:blur(10px);
+padding:35px;
+border-radius:30px;
+border:1px solid rgba(0,0,0,.08);
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+transition:.5s;
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:8px;
+height:100%;
+background:#b22222;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card h3{
+font-size:32px;
+margin-bottom:20px;
+color:#8b0000;
+}
+
+.card p{
+font-size:19px;
+line-height:2;
+color:#333;
+}
+
+.card ul{
+padding-left:20px;
+margin-top:20px;
+}
+
+.card li{
+font-size:18px;
+margin-bottom:14px;
+}
+
+/* ===== IMAGE ===== */
+
+.image-box{
+margin-top:28px;
+overflow:hidden;
+border-radius:25px;
+}
+
+.image-box img{
+width:100%;
+transition:1s;
+}
+
+.image-box:hover img{
+transform:scale(1.08);
+}
+
+/* ===== ZEN QUOTE ===== */
+
+.quote{
+margin-top:35px;
+padding:35px;
+background:#fff8f2;
+border-left:6px solid #b22222;
+border-radius:20px;
+font-size:26px;
+line-height:1.9;
+font-style:italic;
+color:#8b0000;
+box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+/* ===== TIMELINE ===== */
+
+.timeline{
+position:relative;
+max-width:1100px;
+margin:auto;
+}
+
+.timeline::before{
+content:"";
+position:absolute;
+left:50%;
+top:0;
+width:5px;
+height:100%;
+background:#b22222;
+transform:translateX(-50%);
+}
+
+.t-item{
+position:relative;
+width:50%;
+padding:30px;
+}
+
+.t-item:nth-child(odd){
+left:0;
+}
+
+.t-item:nth-child(even){
+left:50%;
+}
+
+.t-content{
+background:rgba(255,255,255,.8);
+padding:30px;
+border-radius:25px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+border-top:5px solid #b22222;
+}
+
+.t-content h4{
+font-size:28px;
+margin-bottom:15px;
+color:#8b0000;
+}
+
+.t-content p{
+font-size:19px;
+line-height:1.9;
+}
+
+/* ===== FINAL ===== */
+
+.final{
+padding:120px 8%;
+background:
+linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.92)),
+url('https://images.unsplash.com/photo-1493246507139-91e8fad9978e?q=80&w=1600&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+text-align:center;
+}
+
+.final h2{
+font-size:68px;
+font-family:'Noto Serif JP',serif;
+margin-bottom:30px;
+color:#8b0000;
+}
+
+.final p{
+font-size:26px;
+line-height:2;
+max-width:1000px;
+margin:auto;
+color:#333;
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+padding:60px;
+text-align:center;
+background:#efe5d8;
+}
+
+footer h3{
+font-size:40px;
+font-family:'Noto Serif JP',serif;
+color:#8b0000;
+margin-bottom:20px;
+}
+
+footer p{
+font-size:20px;
+color:#555;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:992px){
+
+.hero-wrap{
+grid-template-columns:1fr;
+}
+
+.hero-text h1{
+font-size:52px;
+}
+
+.timeline::before{
+left:20px;
+}
+
+.t-item{
+width:100%;
+left:0 !important;
+padding-left:60px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PETALS -->
+
+<div class="sakura">
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="petal"></div>
+</div>
+
+<!-- NAV -->
+
+<nav>
+
+<div class="logo">アフリカ</div>
+
+<ul>
+<li><a href="#geo">ভূ-রাজনীতি</a></li>
+<li><a href="#resources">সম্পদ</a></li>
+<li><a href="#powers">পরাশক্তি</a></li>
+<li><a href="#future">ভবিষ্যৎ</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-wrap">
+
+<div class="hero-text">
+
+<h1>আফ্রিকার ভূ-রাজনৈতিক গুরুত্ব</h1>
+
+<p>
+একসময় “অন্ধকারাচ্ছন্ন মহাদেশ” বলা হলেও আজ আফ্রিকা বিশ্ব রাজনীতির অন্যতম গুরুত্বপূর্ণ কেন্দ্র।
+খনিজ সম্পদ, সমুদ্রপথ, তরুণ জনশক্তি এবং পরাশক্তিদের নতুন প্রতিযোগিতা আফ্রিকাকে ভবিষ্যতের কেন্দ্রবিন্দুতে পরিণত করেছে।
+</p>
+
+<a href="#geo" class="hero-btn">Explore Africa</a>
+
+</div>
+
+<div class="hero-image">
+
+<img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?q=80&w=1600&auto=format&fit=crop">
+
+<div class="stamp">未来</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- GEO -->
+
+<section id="geo">
+
+<h2 class="section-title">🌏 কৌশলগত অবস্থান</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>🚢 সমুদ্রপথের নিয়ন্ত্রণ</h3>
+
+<p>
+আফ্রিকার পাশ দিয়ে বিশ্বের বিশাল বাণিজ্য পরিচালিত হয়।
+বাব-এল-মানদেব ও জিব্রাল্টার প্রণালী বিশ্ব অর্থনীতির লাইফলাইন।
+</p>
+
+<div class="image-box">
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1400&auto=format&fit=crop">
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>⚓ সুয়েজ খাল</h3>
+
+<p>
+এশিয়া ও ইউরোপের মধ্যে দ্রুততম বাণিজ্য পথের সংযোগস্থল হিসেবে আফ্রিকার গুরুত্ব অপরিসীম।
+</p>
+
+<div class="quote">
+
+“যে সমুদ্রপথ নিয়ন্ত্রণ করে,
+সে বিশ্ব বাণিজ্যের গতিপথ নিয়ন্ত্রণ করে।”
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- RESOURCES -->
+
+<section id="resources">
+
+<h2 class="section-title">⛏ সম্পদের মহাদেশ</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>📱 Critical Minerals</h3>
+
+<p>
+কোবাল্ট, লিথিয়াম ও গ্রাফাইট আধুনিক প্রযুক্তির মূল উপাদান।
+</p>
+
+<ul>
+<li>স্মার্টফোন</li>
+<li>EV Car</li>
+<li>Battery</li>
+<li>Military Technology</li>
+</ul>
+
+</div>
+
+<div class="card">
+
+<h3>🛢 জ্বালানি সম্পদ</h3>
+
+<p>
+নাইজেরিয়া, অ্যাঙ্গোলা ও আলজেরিয়া তেল ও গ্যাসের বিশাল উৎস।
+</p>
+
+<div class="image-box">
+<img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?q=80&w=1400&auto=format&fit=crop">
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>💎 সোনা ও হীরা</h3>
+
+<p>
+দক্ষিণ আফ্রিকা, ঘানা ও বতসোয়ানা মূল্যবান ধাতু ও হীরার প্রধান সরবরাহকারী।
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- POWERS -->
+
+<section id="powers">
+
+<h2 class="section-title">⚔ The New Scramble</h2>
+
+<div class="timeline">
+
+<div class="t-item">
+<div class="t-content">
+
+<h4>🇨🇳 চীন</h4>
+
+<p>
+BRI প্রকল্পের মাধ্যমে চীন আফ্রিকায় রাস্তা, বন্দর ও রেললাইন নির্মাণ করছে।
+</p>
+
+</div>
+</div>
+
+<div class="t-item">
+<div class="t-content">
+
+<h4>🇺🇸 যুক্তরাষ্ট্র ও ইউরোপ</h4>
+
+<p>
+চীনের প্রভাব কমাতে আফ্রিকার সঙ্গে নতুন অর্থনৈতিক ও কূটনৈতিক জোট গঠন করছে।
+</p>
+
+</div>
+</div>
+
+<div class="t-item">
+<div class="t-content">
+
+<h4>🇷🇺 রাশিয়া</h4>
+
+<p>
+নিরাপত্তা সহযোগিতা ও খনিজ সম্পদের মাধ্যমে আফ্রিকায় প্রভাব বাড়াচ্ছে।
+</p>
+
+</div>
+</div>
+
+<div class="t-item">
+<div class="t-content">
+
+<h4>🪖 জিবুতি</h4>
+
+<p>
+ছোট দেশ হলেও এখানে যুক্তরাষ্ট্র, চীন, ফ্রান্স ও জাপানের সামরিক ঘাঁটি রয়েছে।
+</p>
+
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- FUTURE -->
+
+<section id="future">
+
+<h2 class="section-title">🌱 ভবিষ্যতের আফ্রিকা</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>👨‍👩‍👧‍👦 তরুণ জনশক্তি</h3>
+
+<p>
+আফ্রিকা বিশ্বের সবচেয়ে তরুণ মহাদেশ।
+২০৫০ সালের মধ্যে বিশ্বের প্রতি চারজনের একজন হবে আফ্রিকান।
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🛍 বিশাল বাজার</h3>
+
+<p>
+এই তরুণ জনগোষ্ঠী ভবিষ্যতের সবচেয়ে বড় ভোক্তা বাজারে পরিণত হবে।
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🗳 আন্তর্জাতিক কূটনীতি</h3>
+
+<p>
+জাতিসংঘে আফ্রিকার ৫৪টি দেশ আন্তর্জাতিক রাজনীতিতে বড় ভোট ব্যাংক।
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FINAL -->
+
+<section class="final">
+
+<h2>未来のアフリカ</h2>
+
+<p>
+আফ্রিকা এখন আর শুধুমাত্র শোষণের ইতিহাস নয় —
+এটি ভবিষ্যতের প্রযুক্তি, জ্বালানি, শ্রমশক্তি এবং বিশ্ব বাণিজ্যের কেন্দ্র।
+<br><br>
+যে বিশ্ব আফ্রিকাকে একসময় উপেক্ষা করেছিল,
+আজ সেই বিশ্বই আফ্রিকার দিকে তাকিয়ে আছে ভবিষ্যতের আশায়।
+</p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h3>AFRICA • GEOPOLITICS • FUTURE</h3>
+
+<p>
+Japanese Zen Style • Minimal Interface • Sakura Aesthetic • Soft Modern Design
+</p>
+
+</footer>
+
+</body>
+</html>
